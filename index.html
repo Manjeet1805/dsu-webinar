@@ -146,6 +146,29 @@
   @keyframes ctaPulse { 0%,100%{box-shadow:0 10px 40px rgba(255,255,255,.4), 0 0 0 0 rgba(255,255,255,.45)} 50%{box-shadow:0 10px 50px rgba(255,255,255,.55), 0 0 0 14px rgba(255,255,255,0)} }
   .cta:hover { transform:translateY(-3px) scale(1.03); }
   .cta .arrow { transition:transform .25s; } .cta:hover .arrow { transform:translateX(5px); }
+  button.cta { border:0; cursor:pointer; font-family:var(--sans); white-space:nowrap; justify-content:center; }
+  button.cta:disabled { opacity:.7; cursor:wait; animation:none; }
+  .form-info { max-width:520px; margin:0 auto 20px; font-size:clamp(15px,2vw,18px); line-height:1.6; color:rgba(255,255,255,.85); }
+  .form-info em { color:#fff; }
+  .signup { display:flex; gap:12px; max-width:620px; margin:0 auto; align-items:stretch; }
+  .signup .hp { position:absolute; left:-9999px; opacity:0; height:0; width:0; }
+  .signup .field {
+    position:relative; flex:1; display:flex; align-items:center; gap:12px; padding:0 22px; border-radius:999px;
+    background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .signup .field:focus-within { border-color:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.12), 0 0 30px rgba(255,255,255,.18); }
+  .signup .field svg { width:20px; height:20px; flex:none; color:rgba(255,255,255,.7); }
+  .signup input[type=email] { flex:1; min-width:0; background:none; border:0; outline:0; color:#fff; font:300 17px var(--sans); padding:19px 0; }
+  .signup input[type=email]::placeholder { color:rgba(255,255,255,.5); font-family:var(--sans); font-style:normal; }
+  .signup.invalid .field { border-color:#fff; animation:shake .35s; }
+  @keyframes shake { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .form-msg { min-height:24px; margin-top:16px; font-family:var(--serif); font-style:italic; font-weight:300; font-size:16px; color:#fff; }
+  .form-msg.error { color:rgba(255,255,255,.75); }
+  .signup-done { max-width:520px; margin:0 auto; padding:26px 30px; border-radius:22px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.07); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .signup-done h3 { font-family:var(--serif); font-style:italic; font-weight:300; font-size:28px; margin-bottom:8px; }
+  .signup-done p { color:rgba(255,255,255,.8); line-height:1.6; }
   .note { margin-top:20px; font-family:var(--serif); font-style:italic; font-weight:300; font-size:15px; color:rgba(255,255,255,.6); }
 
   footer { position:absolute; bottom:20px; left:0; right:0; z-index:2; text-align:center; font-size:12px; letter-spacing:.1em; color:rgba(255,255,255,.4); }
@@ -155,6 +178,8 @@
     .date .sep { width:auto; height:1px; margin:0 20px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent); }
     .date .item { padding:14px 22px; }
     .cta { padding:19px 32px; }
+    .signup { flex-direction:column; }
+    .signup .field { padding:0 20px; }
   }
   @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none !important; transition:none !important; } .reveal{opacity:1;transform:none} }
 </style>
@@ -198,8 +223,16 @@
     </div>
 
     <div class="reveal" style="animation-delay:.8s">
-      <!-- TODO: insert registration link from Manjeet -->
-      <a class="cta" id="cta" href="#">Join the free training <span class="arrow">→</span></a>
+      <p class="form-info">Enter your <em>email address</em> below – we'll send you the <em>Zoom link</em> for the live training straight to your inbox.</p>
+      <form class="signup" id="signup" novalidate>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <label class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <input type="email" name="email" id="email" placeholder="Your email address" autocomplete="email" required aria-label="Your email address">
+        </label>
+        <button class="cta" type="submit" id="cta"><span class="btn-text">Send me the Zoom link</span> <span class="arrow">→</span></button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       <p class="note">Limited spots · 100% free</p>
     </div>
   </div>
@@ -261,6 +294,36 @@
     setTimeout(tick, 1000 - (Date.now() % 1000));
   }
   tick();
+
+  // signup form -> /api/register (sends Zoom link via Resend)
+  var form = document.getElementById('signup'), msg = document.getElementById('formMsg'),
+      btn = document.getElementById('cta'), btnText = btn.querySelector('.btn-text');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = form.email.value.trim();
+    form.classList.remove('invalid'); msg.className = 'form-msg'; msg.textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      form.classList.add('invalid'); msg.className = 'form-msg error';
+      msg.textContent = 'Please enter a valid email address.'; form.email.focus(); return;
+    }
+    btn.disabled = true; btnText.textContent = 'Sending…';
+    fetch('/api/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, company: form.company.value })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.j.error || 'error');
+        form.style.display = 'none'; msg.style.display = 'none';
+        var done = document.createElement('div'); done.className = 'signup-done';
+        done.innerHTML = '<h3>You\'re in!</h3><p>We\'ve sent the Zoom link to <b style="font-weight:400"></b>. Please check your inbox (and your spam folder).</p>';
+        done.querySelector('b').textContent = email;
+        form.parentNode.insertBefore(done, form);
+      })
+      .catch(function () {
+        btn.disabled = false; btnText.textContent = 'Send me the Zoom link';
+        msg.className = 'form-msg error'; msg.textContent = 'Something went wrong. Please try again in a moment.';
+      });
+  });
 
   // sparkles
   var sp = document.getElementById('sparks');
