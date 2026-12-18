@@ -167,6 +167,16 @@
   .form-msg { min-height:24px; margin-top:16px; font-family:var(--serif); font-style:italic; font-weight:300; font-size:16px; color:#fff; }
   .form-msg.error { color:rgba(255,255,255,.75); }
   .signup-done { max-width:520px; margin:0 auto; padding:26px 30px; border-radius:22px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.07); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .signup-done { animation:rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .check { width:72px; height:72px; display:block; margin:0 auto 14px; overflow:visible; filter:drop-shadow(0 0 14px rgba(46,213,115,.45)); }
+  .check-c { fill:rgba(46,213,115,.1); stroke:#2ed573; stroke-width:2.5; stroke-dasharray:151; stroke-dashoffset:151; animation:draw .7s ease-out .1s forwards, pop .5s ease-out .8s; transform-origin:center; }
+  .check-p { fill:none; stroke:#2ed573; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:40; stroke-dashoffset:40; animation:draw .45s ease-out .6s forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes pop { 50% { transform:scale(1.1); } }
+  .signup-done .join { margin-top:22px; animation:none; }
+  .copy { display:flex; gap:8px; margin-top:16px; padding:6px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.35); }
+  .copy input { flex:1; min-width:0; background:none; border:0; outline:0; color:rgba(255,255,255,.85); font:300 14px var(--sans); padding:0 14px; }
+  .copy button { border:0; cursor:pointer; padding:10px 20px; border-radius:999px; background:#fff; color:#000; font:400 13px var(--sans); letter-spacing:.06em; text-transform:uppercase; }
   .signup-done h3 { font-family:var(--serif); font-style:italic; font-weight:300; font-size:28px; margin-bottom:8px; }
   .signup-done p { color:rgba(255,255,255,.8); line-height:1.6; }
   .note { margin-top:20px; font-family:var(--serif); font-style:italic; font-weight:300; font-size:15px; color:rgba(255,255,255,.6); }
@@ -314,9 +324,26 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.j.error || 'error');
         form.style.display = 'none'; msg.style.display = 'none';
+        var zoom = res.j.zoom || '', safe = /^https?:\/\//i.test(zoom);
         var done = document.createElement('div'); done.className = 'signup-done';
-        done.innerHTML = '<h3>You\'re in!</h3><p>We\'ve sent the Zoom link to <b style="font-weight:400"></b>. Please check your inbox (and your spam folder).</p>';
+        done.innerHTML =
+          '<svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle class="check-c" cx="26" cy="26" r="24"/><path class="check-p" d="M14 27l8 8 16-17"/></svg>' +
+          '<h3>You\'re in!</h3>' +
+          '<p>We\'ve also sent the Zoom link to <b style="font-weight:400"></b>. Check your inbox (and spam folder).</p>' +
+          (safe ? '<a class="cta join" target="_blank" rel="noopener">Join on Zoom <span class="arrow">→</span></a>' +
+                  '<div class="copy"><input type="text" readonly aria-label="Zoom link"><button type="button">Copy</button></div>' : '');
         done.querySelector('b').textContent = email;
+        if (safe) {
+          done.querySelector('.join').href = zoom;
+          var inp = done.querySelector('.copy input'), cb = done.querySelector('.copy button');
+          inp.value = zoom;
+          inp.addEventListener('focus', function () { inp.select(); });
+          cb.addEventListener('click', function () {
+            var ok = function () { cb.textContent = 'Copied ✓'; setTimeout(function () { cb.textContent = 'Copy'; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(zoom).then(ok, function () { inp.select(); document.execCommand('copy'); ok(); });
+            else { inp.select(); document.execCommand('copy'); ok(); }
+          });
+        }
         form.parentNode.insertBefore(done, form);
       })
       .catch(function () {

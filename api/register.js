@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
         body: JSON.stringify({ email, unsubscribed: false }),
       }).catch(() => {});
     }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, zoom: ZOOM_LINK });
   } catch (e) {
     console.error(e);
     return res.status(500).json({ error: 'Server error' });
