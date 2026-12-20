@@ -36,7 +36,9 @@ function html(zoom) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ error: 'Method not allowed' }); }
 
-  const { RESEND_API_KEY, FROM_EMAIL, ZOOM_LINK, REPLY_TO, AUDIENCE_ID } = process.env;
+  const { RESEND_API_KEY, FROM_EMAIL, REPLY_TO, AUDIENCE_ID } = process.env;
+  // Zoom link is set here on purpose (overrides the ZOOM_LINK env var)
+  const ZOOM_LINK = 'https://us06web.zoom.us/j/81251685875?pwd=xKQHoIJ3B7DwZHwESH4OOqw74O5v7T.1';
   if (!RESEND_API_KEY || !FROM_EMAIL || !ZOOM_LINK) return res.status(500).json({ error: 'Server not configured' });
 
   let body = req.body;
