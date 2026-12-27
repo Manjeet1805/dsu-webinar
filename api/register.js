@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
 
   const { RESEND_API_KEY, FROM_EMAIL, REPLY_TO, AUDIENCE_ID } = process.env;
   // Zoom link is set here on purpose (overrides the ZOOM_LINK env var)
-  const ZOOM_LINK = 'https://us06web.zoom.us/j/81251685875?pwd=xKQHoIJ3B7DwZHwESH4OOqw74O5v7T.1';
+  const ZOOM_LINK = 'https://us06web.zoom.us/j/85220533678?pwd=aodbDrtbWb8RetiaxxiIR1RYHXfseb.1';
   if (!RESEND_API_KEY || !FROM_EMAIL || !ZOOM_LINK) return res.status(500).json({ error: 'Server not configured' });
 
   let body = req.body;
