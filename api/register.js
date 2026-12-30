@@ -12,7 +12,7 @@
 //   WEBINAR_WHEN                – text for the mail, e.g. "Sunday, January 3 · 2:00 PM Eastern Time"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const CONSENT_VERSION = 'v1-2026-12'; // bump when the consent wording on the page changes
+const CONSENT_VERSION = 'v2-2026-12'; // bump when the consent wording on the page changes
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
