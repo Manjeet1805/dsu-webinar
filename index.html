@@ -112,7 +112,8 @@
   .cta:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(10,10,10,.34); }
   .cta .arrow { transition:transform .25s; } .cta:hover .arrow { transform:translateX(5px); }
   .cta:disabled { opacity:.6; cursor:wait; }
-  .hero-cta { margin-top:20px; }
+  .hero-cta { margin-top:4px; }
+  .mobile-cta { margin-bottom:26px; }
   .note { margin-top:12px; font-size:14px; color:var(--mut); }
 
   /* ---------- signup card ---------- */
@@ -157,6 +158,23 @@
   .copy { display:flex; gap:8px; margin-top:14px; padding:6px; border-radius:999px; border:1px solid var(--line2); background:var(--card); }
   .copy input { flex:1; min-width:0; background:none; border:0; outline:0; color:var(--ink); font:300 14px var(--sans); padding:0 14px; }
   .copy button { border:0; cursor:pointer; padding:10px 20px; border-radius:999px; background:var(--ink); color:#fff; font:400 13px var(--sans); letter-spacing:.06em; text-transform:uppercase; }
+
+
+  /* ---------- desktop split: content left, sticky signup right ---------- */
+  .split { display:block; }
+  .signup-col { max-width:560px; margin:30px auto 0; }
+  @media (min-width:1000px){
+    .split { display:grid; grid-template-columns:minmax(0,1fr) 470px; gap:64px; align-items:start; }
+    .hero { padding:26px 0 44px; }
+    .hero-in { max-width:none; margin:0; text-align:left; }
+    .logo { margin:0 0 20px; }
+    .sub { margin-left:0; margin-right:0; }
+    .stage { margin:0 0 22px; max-width:640px; }
+    .cd { justify-content:flex-start; }
+    .mobile-cta { display:none; }
+    .signup-col { position:sticky; top:24px; margin:0; max-width:none; }
+    .scard { box-shadow:0 24px 60px rgba(10,10,10,.12); }
+  }
 
   /* ---------- section heads ---------- */
   .eyebrow { display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--soft); margin-bottom:12px; }
@@ -261,7 +279,8 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="wrap hero-in">
+  <div class="wrap split">
+  <div class="hero-in">
     <img class="logo reveal" src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/dsu-logo.png" alt="DSU Platinum">
 
     <div class="hostrow reveal" style="animation-delay:.05s">
@@ -285,6 +304,11 @@
       <span>Live on Zoom</span>
     </div>
 
+    <div class="reveal mobile-cta" style="animation-delay:.38s">
+      <a class="cta hero-cta" href="#signup">Save my seat now <span class="arrow">→</span></a>
+      <p class="note">Limited spots are available</p>
+    </div>
+
     <div class="stage reveal" style="animation-delay:.4s">
       <picture>
         <source media="(min-width:900px)" srcset="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/manjeet_tisch_desktop.webp">
@@ -302,17 +326,10 @@
       <div class="ring" data-unit="s"></div>
     </div>
 
-    <div class="reveal" style="animation-delay:.55s">
-      <a class="cta hero-cta" href="#signup">Save my seat now <span class="arrow">→</span></a>
-      <p class="note">Limited spots are available</p>
-    </div>
   </div>
-</header>
 
-<!-- ================= SIGNUP ================= -->
-<section class="signup-sec" id="signup">
-  <div class="wrap">
-    <div class="scard sr" id="scard">
+  <aside class="signup-col" id="signup">
+    <div class="scard reveal" style="animation-delay:.3s" id="scard">
       <h2>Save your seat</h2>
       <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure form</p>
       <div class="steps"><span class="on"><b>1</b>Your details</span><i></i><span><b>2</b>Access link</span><i></i><span><b>3</b>Live workshop</span></div>
@@ -337,8 +354,9 @@
         <div class="perks"><span>60 second signup</span><span>100% free</span><span>Live on Zoom</span></div>
       </div>
     </div>
+  </aside>
   </div>
-</section>
+</header>
 
 <!-- ================= RESULTS MARQUEE ================= -->
 <section class="results">
