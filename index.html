@@ -67,7 +67,9 @@
   @keyframes pulse { 70%{box-shadow:0 0 0 10px rgba(18,183,106,0)} 100%{box-shadow:0 0 0 0 rgba(18,183,106,0)} }
 
   h1 { font-family:var(--sans); font-weight:800; font-size:clamp(32px,5.2vw,58px); line-height:1.08; letter-spacing:-.035em; margin-bottom:10px; }
-  h1 em, h2 em { font-family:var(--sans); font-style:normal; font-weight:800; text-decoration:underline; text-decoration-thickness:.07em; text-underline-offset:.1em; }
+  h1 em, h2 em { font-family:var(--sans); font-style:normal; font-weight:800; text-decoration:none; }
+  h1 em { text-decoration:underline; text-decoration-thickness:.07em; text-underline-offset:.1em; }
+  h2 em { font-weight:inherit; }
   .sub { font-size:clamp(16px,2vw,20px); color:var(--mut); line-height:1.6; max-width:600px; margin:0 auto 10px; }
   .sub b { color:var(--ink); }
   .micro { font-size:12.5px; color:var(--soft); margin-bottom:24px; }
@@ -189,7 +191,7 @@
   .marquee { overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
   .track-m { display:flex; gap:22px; width:max-content; animation:scrollx 34s linear infinite; padding:10px 0 18px; }
   .marquee:hover .track-m { animation-play-state:paused; }
-  @keyframes scrollx { to { transform:translateX(-50%); } }
+  @keyframes scrollx { from { transform:translateX(0); } to { transform:translateX(var(--shift,-50%)); } }
   .dash { flex:none; width:210px; border-radius:18px; overflow:hidden; border:1px solid var(--line2); background:#fff; box-shadow:0 18px 40px rgba(10,10,10,.14); }
   .dash-bar { display:flex; align-items:center; gap:5px; padding:9px 12px; border-bottom:1px solid var(--line); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); background:var(--card); }
   .dash-bar i { width:7px; height:7px; border-radius:50%; background:rgba(10,10,10,.2); }
@@ -580,7 +582,16 @@
 
   /* ---------- marquee: duplicate for seamless loop ---------- */
   var marq = document.getElementById('marq');
-  marq.innerHTML += marq.innerHTML;
+  function buildMarq() {
+    var base = marq.dataset.base || (marq.dataset.base = marq.innerHTML);
+    marq.innerHTML = base;
+    var w = marq.scrollWidth + 22;
+    var n = Math.ceil((window.innerWidth * 2) / w) + 1;
+    for (var i = 0; i < n; i++) marq.insertAdjacentHTML('beforeend', base);
+    marq.style.setProperty('--shift', '-' + w + 'px');
+  }
+  buildMarq();
+  window.addEventListener('load', buildMarq);
 
   /* ---------- signup -> /api/register (Supabase + Resend) ---------- */
   var form = document.getElementById('signupForm'), msg = document.getElementById('formMsg'),
