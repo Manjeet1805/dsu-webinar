@@ -10,19 +10,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink:#0a0a0a; --mut:#555a60; --soft:#8a9097;
     --line:rgba(10,10,10,.12); --line2:rgba(10,10,10,.22);
     --card:#f6f6f7; --card2:#ffffff; --green:#12b76a; --red:#e5484d;
     --serif:"Fraunces", Georgia, serif;
-    --sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --sec:40px;
   }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; overflow-x:hidden; overflow-x:clip; max-width:100%; }
-  body { font-family:var(--sans); font-weight:300; background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; overflow-x:clip; max-width:100%; position:relative; line-height:1.5; }
+  body { font-family:var(--sans); font-weight:400; background:#fff; color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; overflow-x:clip; max-width:100%; position:relative; line-height:1.5; }
   em { font-family:var(--serif); font-style:italic; font-weight:300; }
   b, strong { font-weight:500; }
   img { max-width:100%; display:block; }
@@ -47,9 +47,9 @@
   @media (max-width:640px){ .tb-info .hide-m { display:none; } .tb-btn { padding:10px 16px; } }
 
   /* ---------- hero ---------- */
-  .hero { padding:22px 0 20px; background:radial-gradient(ellipse at 50% -10%, rgba(10,10,10,.06), transparent 60%), #fff; }
+  .hero { padding:16px 0 16px; background:radial-gradient(ellipse at 50% -10%, rgba(10,10,10,.06), transparent 60%), #fff; }
   .hero-in { max-width:780px; margin:0 auto; text-align:center; }
-  .logo { display:block; height:26px; width:auto; margin:0 auto 20px; filter:brightness(0); }
+  .logo { display:block; height:24px; width:auto; margin:0 auto 10px; filter:brightness(0); }
 
   .hostrow { display:inline-flex; align-items:center; gap:12px; padding:6px 18px 6px 6px; border-radius:999px; border:1px solid var(--line); background:#fff; box-shadow:0 6px 20px rgba(10,10,10,.06); }
   .hostrow .av { width:44px; height:44px; border-radius:50%; overflow:hidden; flex:none; background:#ddd; }
@@ -61,26 +61,26 @@
   .hostrow .ig svg { width:14px; height:14px; }
   .hostrow .ig:hover { color:var(--ink); }
 
-  .kicker { display:inline-flex; align-items:center; gap:10px; margin:30px 0 22px; padding:8px 18px; border-radius:999px; background:var(--ink); color:#fff;
+  .kicker { display:inline-flex; align-items:center; gap:10px; margin:12px 0 10px; padding:6px 14px; border-radius:999px; background:var(--ink); color:#fff;
     font-size:12px; letter-spacing:.2em; text-transform:uppercase; font-weight:400; }
   .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(18,183,106,.6); animation:pulse 1.8s infinite; }
   @keyframes pulse { 70%{box-shadow:0 0 0 10px rgba(18,183,106,0)} 100%{box-shadow:0 0 0 0 rgba(18,183,106,0)} }
 
-  h1 { font-family:var(--sans); font-weight:300; font-size:clamp(34px,5.4vw,62px); line-height:1.08; letter-spacing:-.02em; margin-bottom:26px; }
-  h1 em { font-weight:300; }
-  .sub { font-size:clamp(16px,2vw,20px); color:var(--mut); line-height:1.6; max-width:600px; margin:0 auto 30px; }
+  h1 { font-family:var(--sans); font-weight:800; font-size:clamp(32px,5.2vw,58px); line-height:1.08; letter-spacing:-.035em; margin-bottom:10px; }
+  h1 em, h2 em { font-family:var(--sans); font-style:normal; font-weight:800; text-decoration:underline; text-decoration-thickness:.07em; text-underline-offset:.1em; }
+  .sub { font-size:clamp(16px,2vw,20px); color:var(--mut); line-height:1.6; max-width:600px; margin:0 auto 10px; }
   .sub b { color:var(--ink); }
   .micro { font-size:12.5px; color:var(--soft); margin-bottom:24px; }
   .micro a { color:var(--mut); }
 
-  .event { display:inline-flex; flex-wrap:nowrap; white-space:nowrap; justify-content:center; align-items:center; gap:10px 16px; padding:14px 22px; border-radius:18px; background:var(--card); border:1px solid var(--line); margin-bottom:26px; font-size:16px; }
+  .event { display:inline-flex; flex-wrap:nowrap; white-space:nowrap; justify-content:center; align-items:center; gap:10px 16px; padding:14px 22px; border-radius:18px; background:var(--card); border:1px solid var(--line); margin-bottom:12px; font-size:16px; }
   .event .tz-s { display:none; }
   .event span { display:inline-flex; align-items:center; gap:8px; }
   .event svg { width:18px; height:18px; color:var(--ink); }
   .event i { width:1px; height:18px; background:var(--line2); }
   @media (max-width:560px){ .event { gap:8px; padding:12px 14px; font-size:13.5px; } .event svg { display:none; } .event i { height:14px; } .event .tz-l { display:none; } .event .tz-s { display:inline; } .event { display:flex; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; } }
 
-  .stage { position:relative; max-width:640px; margin:0 auto 26px; border-radius:26px; overflow:hidden; aspect-ratio:16/10; background:#111;
+  .stage { position:relative; max-width:640px; margin:0 auto 16px; border-radius:26px; overflow:hidden; aspect-ratio:16/10; background:#111;
     box-shadow:0 30px 70px rgba(10,10,10,.22); border:1px solid var(--line); }
   .stage picture, .stage img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 30%; }
   .stage::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%); }
@@ -120,7 +120,7 @@
   /* ---------- signup card ---------- */
   .signup-sec { padding-top:14px; }
   .scard { max-width:560px; margin:0 auto; padding:30px 28px 26px; border-radius:28px; background:#fff; border:1px solid var(--line2); box-shadow:0 30px 70px rgba(10,10,10,.14); }
-  .scard h2 { font-size:clamp(26px,4vw,34px); text-align:center; margin-bottom:4px; font-weight:300; }
+  .scard h2 { font-size:clamp(26px,4vw,34px); text-align:center; margin-bottom:4px; font-weight:700; }
   .secure { display:flex; align-items:center; justify-content:center; gap:7px; font-size:12.5px; color:var(--mut); margin-bottom:18px; }
   .secure svg { width:14px; height:14px; }
   .steps { display:flex; justify-content:center; gap:6px; margin-bottom:20px; font-size:12.5px; color:var(--soft); }
@@ -179,8 +179,8 @@
 
   /* ---------- section heads ---------- */
   .eyebrow { display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--soft); margin-bottom:12px; }
-  h2 { font-weight:300; font-size:clamp(30px,4.6vw,50px); line-height:1.12; letter-spacing:-.015em; }
-  h2 em { font-weight:300; }
+  h2 { font-weight:700; font-size:clamp(28px,4.4vw,46px); line-height:1.12; letter-spacing:-.03em; }
+  
   .head { text-align:center; max-width:680px; margin:0 auto 28px; }
   .head p { margin-top:12px; color:var(--mut); font-size:17px; line-height:1.65; }
   .fine { text-align:center; margin-top:18px; font-size:12px; color:var(--soft); }
@@ -210,7 +210,7 @@
   .step .txt { opacity:.45; transition:opacity .5s; }
   .step.on .txt { opacity:1; }
   .stepno { display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin-bottom:10px; font-weight:500; }
-  .step h3 { font-weight:300; font-size:clamp(24px,3vw,32px); line-height:1.2; margin-bottom:12px; }
+  .step h3 { font-weight:600; font-size:clamp(24px,3vw,32px); line-height:1.2; margin-bottom:12px; }
   .step .txt p { color:var(--mut); line-height:1.7; font-size:17px; }
   .vis img { display:block; width:100%; height:auto; border-radius:24px; box-shadow:0 26px 60px rgba(10,10,10,.28); }
   @media (max-width:860px){ .step { grid-template-columns:1fr; gap:22px; } .tl { padding-left:40px; } .step .dot2 { left:-33px; } }
