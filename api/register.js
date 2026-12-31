@@ -1,4 +1,4 @@
-// Vercel Serverless Function – registration for the live workshop.
+// Vercel Serverless Function – registration for the live training.
 // 1) stores the lead in Supabase (EU region)  2) sends the Zoom link via Resend  3) adds the contact to the Resend audience
 //
 // Env vars (Vercel → Project → Settings → Environment Variables):
@@ -24,11 +24,11 @@ function html(zoom, name, when) {
   <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;">
     <tr><td align="center" style="padding-bottom:40px;">
       <img src="${logo}" alt="DSU" height="28" style="display:block;height:28px;width:auto;border:0;"></td></tr>
-    <tr><td align="center" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#777777;padding-bottom:14px;">Free Live Workshop</td></tr>
+    <tr><td align="center" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#777777;padding-bottom:14px;">Free Live Training</td></tr>
     <tr><td align="center" style="font-size:32px;line-height:1.2;font-weight:300;color:#000000;padding-bottom:28px;">You're in${name ? ', ' + esc(name) : ''}! <i style="font-family:Georgia,'Times New Roman',serif;">See you live.</i></td></tr>
     <tr><td align="center" style="border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:22px 0;font-size:16px;line-height:1.7;color:#333333;">
       <span style="color:#000000;">${esc(when)}</span></td></tr>
-    <tr><td align="center" style="font-size:16px;line-height:1.6;color:#333333;padding:28px 0 24px;">Here is your Zoom link for the free live workshop with Manjeet:</td></tr>
+    <tr><td align="center" style="font-size:16px;line-height:1.6;color:#333333;padding:28px 0 24px;">Here is your Zoom link for the free live training with Manjeet:</td></tr>
     <tr><td align="center" style="padding-bottom:28px;">
       <a href="${esc(zoom)}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;padding:16px 38px;border-radius:999px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;">Join on Zoom</a></td></tr>
     <tr><td align="center" style="font-size:12px;line-height:1.6;color:#777777;padding-bottom:36px;">Button not working? Copy this link:<br><a href="${esc(zoom)}" style="color:#000000;word-break:break-all;">${esc(zoom)}</a></td></tr>
@@ -106,9 +106,9 @@ module.exports = async (req, res) => {
         from: FROM_EMAIL,
         to: [email],
         ...(REPLY_TO ? { reply_to: REPLY_TO } : {}),
-        subject: 'Your Zoom link – Free Live Workshop with Manjeet',
+        subject: 'Your Zoom link – Free Live Training with Manjeet',
         html: html(ZOOM_LINK, firstName, WHEN),
-        text: `You're in${firstName ? ', ' + firstName : ''}!\n\nFree live workshop with Manjeet\n${WHEN}\n\nZoom link: ${ZOOM_LINK}\n\n© SWISS MEDIA FZCO · DSU Platinum`,
+        text: `You're in${firstName ? ', ' + firstName : ''}!\n\nFree live training with Manjeet\n${WHEN}\n\nZoom link: ${ZOOM_LINK}\n\n© SWISS MEDIA FZCO · DSU Platinum`,
       }),
     });
     if (!r.ok) { console.error('Resend error', r.status, await r.text()); return res.status(502).json({ error: 'Email failed' }); }

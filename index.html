@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Free Live Workshop: Watch Manjeet Build an AI E-Commerce Business | DSU Platinum</title>
-<meta name="description" content="Free live workshop with Manjeet Singh Sangha. Watch him build an AI e-commerce business live on screen, step by step, and ask your questions. Save your seat.">
+<title>Free Live Training: Watch Manjeet Build an AI E-Commerce Business | DSU Platinum</title>
+<meta name="description" content="Free live training with Manjeet Singh Sangha. Watch him build an AI e-commerce business live on screen, step by step, and ask your questions. Save your seat.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -61,23 +61,24 @@
   .hostrow .ig svg { width:14px; height:14px; }
   .hostrow .ig:hover { color:var(--ink); }
 
-  .kicker { display:inline-flex; align-items:center; gap:10px; margin:22px 0 16px; padding:8px 18px; border-radius:999px; background:var(--ink); color:#fff;
+  .kicker { display:inline-flex; align-items:center; gap:10px; margin:30px 0 22px; padding:8px 18px; border-radius:999px; background:var(--ink); color:#fff;
     font-size:12px; letter-spacing:.2em; text-transform:uppercase; font-weight:400; }
   .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(18,183,106,.6); animation:pulse 1.8s infinite; }
   @keyframes pulse { 70%{box-shadow:0 0 0 10px rgba(18,183,106,0)} 100%{box-shadow:0 0 0 0 rgba(18,183,106,0)} }
 
-  h1 { font-family:var(--sans); font-weight:300; font-size:clamp(34px,5.4vw,62px); line-height:1.08; letter-spacing:-.02em; margin-bottom:16px; }
+  h1 { font-family:var(--sans); font-weight:300; font-size:clamp(34px,5.4vw,62px); line-height:1.08; letter-spacing:-.02em; margin-bottom:26px; }
   h1 em { font-weight:300; }
-  .sub { font-size:clamp(16px,2vw,20px); color:var(--mut); line-height:1.6; max-width:600px; margin:0 auto 10px; }
+  .sub { font-size:clamp(16px,2vw,20px); color:var(--mut); line-height:1.6; max-width:600px; margin:0 auto 30px; }
   .sub b { color:var(--ink); }
   .micro { font-size:12.5px; color:var(--soft); margin-bottom:24px; }
   .micro a { color:var(--mut); }
 
-  .event { display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 18px; padding:14px 24px; border-radius:18px; background:var(--card); border:1px solid var(--line); margin-bottom:22px; font-size:16px; }
+  .event { display:inline-flex; flex-wrap:nowrap; white-space:nowrap; justify-content:center; align-items:center; gap:10px 16px; padding:14px 22px; border-radius:18px; background:var(--card); border:1px solid var(--line); margin-bottom:26px; font-size:16px; }
+  .event .tz-s { display:none; }
   .event span { display:inline-flex; align-items:center; gap:8px; }
   .event svg { width:18px; height:18px; color:var(--ink); }
   .event i { width:1px; height:18px; background:var(--line2); }
-  @media (max-width:560px){ .event i { display:none; } .event { flex-direction:column; gap:8px; } }
+  @media (max-width:560px){ .event { gap:8px; padding:12px 14px; font-size:13.5px; } .event svg { display:none; } .event i { height:14px; } .event .tz-l { display:none; } .event .tz-s { display:inline; } .event { display:flex; width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; } }
 
   .stage { position:relative; max-width:640px; margin:0 auto 26px; border-radius:26px; overflow:hidden; aspect-ratio:16/10; background:#111;
     box-shadow:0 30px 70px rgba(10,10,10,.22); border:1px solid var(--line); }
@@ -189,7 +190,7 @@
   .track-m { display:flex; gap:22px; width:max-content; animation:scrollx 34s linear infinite; padding:10px 0 18px; }
   .marquee:hover .track-m { animation-play-state:paused; }
   @keyframes scrollx { to { transform:translateX(-50%); } }
-  .dash { flex:none; width:300px; border-radius:18px; overflow:hidden; border:1px solid var(--line2); background:#fff; box-shadow:0 18px 40px rgba(10,10,10,.14); }
+  .dash { flex:none; width:210px; border-radius:18px; overflow:hidden; border:1px solid var(--line2); background:#fff; box-shadow:0 18px 40px rgba(10,10,10,.14); }
   .dash-bar { display:flex; align-items:center; gap:5px; padding:9px 12px; border-bottom:1px solid var(--line); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); background:var(--card); }
   .dash-bar i { width:7px; height:7px; border-radius:50%; background:rgba(10,10,10,.2); }
   .dash-bar span { margin-left:6px; }
@@ -215,7 +216,7 @@
   @media (max-width:860px){ .step { grid-template-columns:1fr; gap:22px; } .tl { padding-left:40px; } .step .dot2 { left:-33px; } }
 
   /* ---------- host ---------- */
-  .host-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:center; }
+  .host-grid { display:block; max-width:760px; margin:0 auto; text-align:center; }
   .photo { position:relative; border-radius:30px; overflow:hidden; aspect-ratio:4/5; border:1px solid var(--line); box-shadow:0 30px 70px rgba(10,10,10,.25); background:#111; max-width:440px; margin:0 auto; width:100%; }
   .photo picture { display:block; width:100%; height:100%; }
   .photo img { width:100%; height:100%; object-fit:cover; object-position:center top; }
@@ -292,17 +293,17 @@
       <div><b>Manjeet Singh Sangha</b><a class="ig" href="https://instagram.com/desirichkid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@desirichkid · 2M+ followers</a></div>
     </div>
 
-    <div><span class="kicker reveal" style="animation-delay:.1s"><i class="dot"></i>100% free live workshop</span></div>
+    <div><span class="kicker reveal" style="animation-delay:.1s"><i class="dot"></i>100% free live training</span></div>
 
     <!-- Headline: claim-free, process-focused -->
-    <h1 class="reveal" style="animation-delay:.15s">Watch <em>Manjeet</em> build an AI e-commerce business live, step by step</h1>
+    <h1 class="reveal" style="animation-delay:.15s">Learn how to build your own <em>AI e-commerce</em> business, step by step</h1>
 
-    <p class="sub reveal" style="animation-delay:.25s">In this free workshop you see how an online store is set up with the help of <b>AI</b>, from the idea to the launch. Then ask <b>your questions</b> live.</p>
+    <p class="sub reveal" style="animation-delay:.25s">In this free live training, <b>Manjeet</b> shows you how an online store is set up with the help of <b>AI</b>, from the idea to the launch. Follow along and ask <b>your questions</b> live.</p>
 
     <div class="event reveal" style="animation-delay:.35s">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><b><span data-fill="wd"></span> <span data-fill="dt"></span></b></span>
       <i></i>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b><span data-fill="time"></span></b> <span data-fill="tz"></span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b><span data-fill="time"></span></b> <span class="tz-l">Eastern Time</span><span class="tz-s">ET</span></span>
       <i></i>
       <span>Live on Zoom</span>
     </div>
@@ -321,8 +322,8 @@
       <div class="cap"><b>Manjeet</b><span>Your host</span></div>
     </div>
 
-    <p class="cd-title reveal" style="animation-delay:.45s">Live workshop starts in</p>
-    <div class="cd reveal" id="cd" style="animation-delay:.5s" aria-label="Countdown to the live workshop">
+    <p class="cd-title reveal" style="animation-delay:.45s">Live training starts in</p>
+    <div class="cd reveal" id="cd" style="animation-delay:.5s" aria-label="Countdown to the live training">
       <div class="ring" data-unit="d"></div>
       <div class="ring" data-unit="h"></div>
       <div class="ring" data-unit="m"></div>
@@ -335,10 +336,10 @@
     <div class="scard reveal" style="animation-delay:.3s" id="scard">
       <h2>Save your seat</h2>
       <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure form</p>
-      <div class="steps"><span class="on"><b>1</b>Your details</span><i></i><span><b>2</b>Access link</span><i></i><span><b>3</b>Live workshop</span></div>
+      <div class="steps"><span class="on"><b>1</b>Your details</span><i></i><span><b>2</b>Access link</span><i></i><span><b>3</b>Live training</span></div>
 
       <div id="formWrap">
-        <div class="freebox"><b>This workshop is completely free</b>No card needed to attend.</div>
+        <div class="freebox"><b>This training is completely free</b>No card needed to attend.</div>
         <form id="signupForm" novalidate>
           <input type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <div class="fields">
@@ -349,7 +350,7 @@
           <button class="cta" type="submit" id="cta"><span class="btn-text">Yes! Lock in my seat</span> <span class="arrow">→</span></button>
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
 
-          <p class="consent">You will get the workshop details by email either way. Your access link and reminders for this workshop are sent to the email address and phone number you provide. See our <a href="/legal/privacy.html">Privacy Policy</a>.</p>
+          <p class="consent">You will get the training details by email either way. Your access link and reminders for this training are sent to the email address and phone number you provide. See our <a href="/legal/privacy.html">Privacy Policy</a>.</p>
           <!-- Optional, NOT pre-checked: marketing consent (have wording reviewed by your lawyer) -->
           <label class="check consent"><input type="checkbox" name="marketing" id="mk"><span>I agree to receive recurring marketing and promotional messages from DSU Platinum by email, SMS and WhatsApp at the email address and phone number I provided. Consent is not a condition of registering. Message frequency varies. Message and data rates may apply. Reply STOP to opt out. I can withdraw my consent at any time. See <a href="/legal/privacy.html">Privacy Policy</a>.</span></label>
           <p class="consent">Results vary. Income is not typical and is not guaranteed. <a href="/legal/earnings.html">Earnings disclaimer</a></p>
@@ -363,7 +364,7 @@
 
 <!-- ================= RESULTS MARQUEE ================= -->
 <section class="results">
-  <div class="wrap"><div class="head sr"><span class="eyebrow">Real stores</span><h2>Dashboards that <em>speak for themselves</em></h2></div></div>
+  <div class="wrap"><div class="head sr"><span class="eyebrow">Why now</span><h2>The future is <em>AI</em>, and it is just getting started</h2></div></div>
   <div class="marquee sr">
     <div class="track-m" id="marq">
       <div class="dash"><div class="dash-bar"><i></i><i></i><i></i><span>Shopify</span></div><div class="dash-body"><img src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/webinar/dashboard_1.webp" alt="Shopify dashboard" loading="lazy"></div></div>
@@ -379,7 +380,7 @@
 <!-- ================= WHAT YOU LEARN ================= -->
 <section class="learn">
   <div class="wrap">
-    <div class="head sr"><span class="eyebrow">Inside the workshop</span><h2>What you'll <em>learn</em> live</h2>
+    <div class="head sr"><span class="eyebrow">Inside the training</span><h2>What you'll <em>learn</em> live</h2>
       <p>No theory dumps. You see how an AI e-commerce business is built, step by step.</p></div>
     <!-- TODO: adjust copy of the four steps with Manjeet / the presentation -->
     <div class="tl" id="tl">
@@ -419,19 +420,12 @@
 <!-- ================= HOST ================= -->
 <section class="host">
   <div class="wrap host-grid">
-    <div class="photo sr">
-      <picture>
-        <source media="(min-width:900px)" srcset="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/manjeet_tisch_desktop.webp">
-        <img src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/manjeet_tisch_mobile.webp" alt="Manjeet Singh Sangha" loading="lazy">
-      </picture>
-      <div class="tag"><b>Manjeet Singh Sangha</b><span>Founder, DSU Platinum</span></div>
-    </div>
     <div class="host-copy sr">
       <span class="eyebrow">Your host</span>
       <h2>Learn from someone who <em>actually does it</em></h2>
-      <p>Press play and get to know Manjeet and his story before you join the live workshop.</p>
+      <p>Press play and get to know Manjeet and his story before you join the live training.</p>
       <div class="video">
-        <video controls playsinline preload="none" poster="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/video-poster.webp">
+        <video controls playsinline preload="none" poster="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/documentary_thumbnail.png">
           <source src="https://pub-810144e9d2da4271830db39c63667a63.r2.dev/manjeet_documentation.mp4" type="video/mp4">
         </video>
       </div>
@@ -476,7 +470,7 @@
 <footer>
   <div class="wrap">
     <nav><a href="/legal/imprint.html">Imprint</a><a href="/legal/privacy.html">Privacy Policy</a><a href="/legal/earnings.html">Earnings disclaimer</a></nav>
-    <p>This workshop is for educational purposes only and is not legal, tax or business advice. Building a business involves risk and results depend on your own effort. Individual results are not typical and no income is guaranteed.</p>
+    <p>This training is for educational purposes only and is not legal, tax or business advice. Building a business involves risk and results depend on your own effort. Individual results are not typical and no income is guaranteed.</p>
     <p>© SWISS MEDIA FZCO · DSU Platinum</p>
   </div>
 </footer>
@@ -538,7 +532,7 @@
   function tick() {
     var diff = target - Date.now();
     if (diff <= 0) {
-      document.getElementById('cd').innerHTML = '<p class="live-msg">The workshop is live now!</p>';
+      document.getElementById('cd').innerHTML = '<p class="live-msg">The training is live now!</p>';
       tbcd.textContent = 'Live now'; return;
     }
     var d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
